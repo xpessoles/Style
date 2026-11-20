@@ -503,4 +503,18 @@
 \newcommand{\code}[1]{\colorbox{backcolour!80}{\textcolor{rouge_brique}{\texttt{#1}}}}
 \newcommand{\pyv}[1]{\texttt{#1}}
 
+%%%%%%%%%%%%
+% PDF strings (signets / métadonnées)
+%%%%%%%%%%%%
+% Les entrées de table des matières contiennent souvent des mathématiques
+% (ex. $\star$ pour le niveau de difficulté). hyperref retire les « math shift »
+% puis développe \star en \mathchar, ce qui provoque une erreur
+% « Improper alphabetic constant » à la compilation.
+% On fournit donc une version texte de \star pour les chaînes PDF.
+\AtBeginDocument{%
+  \ifdefined\pdfstringdefDisableCommands
+    \pdfstringdefDisableCommands{\def\star{*}}%
+  \fi
+}
+
 
