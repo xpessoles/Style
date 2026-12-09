@@ -741,7 +741,7 @@
 	\togglefalse{kaocaption}%
 }
 \AtBeginEnvironment{table}{%
-	\let\oldcaption\caption%
+	\NewCommandCopy\oldcaption\caption%
 	\RenewDocumentCommand{\caption}{s o m}{%
 		\IfBooleanTF{#1}{%
 			\oldcaption*{#3}%
