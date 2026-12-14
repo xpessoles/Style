@@ -425,3 +425,16 @@
 	%\renewcommand{\qedsymbol}{$\blacksquare$}
 \fi
 
+% The optional question argument is a hidden reference label.
+\let\kaoquestiontheorem\question
+\let\endkaoquestiontheorem\endquestion
+\renewenvironment{question}[1][]{%
+	\kaoquestiontheorem
+	\if\relax\detokenize{#1}\relax
+	\else
+		\label{#1}%
+	\fi
+}{%
+	\endkaoquestiontheorem
+}
+
