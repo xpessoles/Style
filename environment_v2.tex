@@ -36,6 +36,23 @@
 \AtPageLowerLeft{\rule{\paperwidth}{16mm}}}
 
 
+\newenvironment{bareme}
+  {\begin{itemize}[label={},labelindent=0pt, leftmargin=*]}
+  {\end{itemize}}
+
+
+\newif\ifdr
+
+\newcommand{\zonedr}[1]{%
+    \begin{tikzpicture}
+        \draw[step=5mm, gray!50, very thin]
+            (0,0) grid (\textwidth,#1);
+        \draw[black, thick]
+            (0,0) rectangle (\textwidth,#1);
+    \end{tikzpicture}%
+}  
+
+  
 \newtcolorbox{warn}[1][]{
 	breakable,
 	before skip=1.5\topskip,
